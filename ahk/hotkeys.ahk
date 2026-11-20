@@ -38,7 +38,8 @@ Run 'wsl.exe -d archlinux -u ricky --exec bash -c "pgrep -f ^w2h-keepalive >/dev
 ; que se espera 3 s desde el último aviso y se reinicia la barra una sola vez.
 OnMessage(0x7E, (*) => SetTimer(RestartBar, -3000))
 RestartBar() {
-    Run 'pwsh.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "' A_ScriptDir '\..\scripts\restart-bar.ps1"', , "Hide"
+    ; Windows PowerShell 5.1: viene con Windows (pwsh 7 no siempre está instalado)
+    Run 'powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "' A_ScriptDir '\..\scripts\restart-bar.ps1"', , "Hide"
 }
 
 ; ---------- Ventanas perdidas ----------

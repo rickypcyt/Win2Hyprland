@@ -12,6 +12,24 @@ Tiling windows · dwindle layout · `Alt+number` workspaces · a Waybar-style ba
 
 ---
 
+## ⚡ Try it in 2 minutes
+
+Open **PowerShell** and paste:
+
+```powershell
+irm https://raw.githubusercontent.com/rickypcyt/Win2Hyprland/main/try.ps1 | iex
+```
+
+It installs what's missing (GlazeWM, Zebar, AutoHotkey, JetBrainsMono Nerd Font), starts the tiling desktop and opens a **tour window** in the corner. The tour ticks off each step as you do it: open windows, swap them, jump between workspaces, float, fullscreen, close.
+
+- **Like it?** Press `K` in the tour and it starts with Windows from then on.
+- **Not for you?** Press `U` in the tour, or go to *Start menu › Win2Hyprland › Uninstall*. It stops everything, restores your previous `~\.glzr` if you had one, and can uninstall the apps it added.
+- **Stuck?** `Ctrl+Alt+Shift+E` quits the window manager right away.
+
+Nothing starts with Windows unless you press `K`, so a reboot also gets you back to normal. The try version uses Windows Terminal instead of my Alacritty + Arch setup, and leaves out Neovim and zsh; the full setup is under [Installation](#-installation).
+
+---
+
 I used Linux with Hyprland and moved to Windows, but I didn't want to lose the way I work. So I took my `hyprland.conf`, my Waybar, my kitty and my Neovim config and translated them, **shortcut by shortcut**, to tools that run on Windows. Where Windows or the tools couldn't do something, I wrote the missing piece myself (fast workspace switching, a dwindle autotiler, a Hyprland-style window swap, a recovery tool for lost windows…).
 
 It's fast and it holds up day to day. I can hammer `Alt+1234 4321` at full speed and nothing breaks.
@@ -20,6 +38,7 @@ It's fast and it holds up day to day. I can hammer `Alt+1234 4321` at full speed
 
 ## 📑 Contents
 
+- [Try it in 2 minutes](#-try-it-in-2-minutes)
 - [The stack](#-the-stack)
 - [What it looks like](#-what-it-looks-like)
 - [Shortcuts](#%EF%B8%8F-shortcuts)
@@ -352,6 +371,7 @@ gcc and clangd come from [MSYS2](https://www.msys2.org/) UCRT64. Inside Arch: `p
 
 ```
 Win2Hyprland/
+├── try.ps1                    ← try it: install, guided tour, keep or uninstall
 ├── glzr/
 │   ├── glazewm/config.yaml    ← tiling, gaps, workspaces, window rules, binds
 │   └── zebar/
