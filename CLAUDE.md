@@ -14,7 +14,7 @@ Repo público: https://github.com/rickypcyt/Win2Hyprland. Hacer `git push` solo 
 | Alacritty | terminal principal (kitty), abre en ~50 ms | `alacritty/alacritty.toml` | `%APPDATA%\alacritty` es un **junction** a `Win2Hyprland\alacritty` (creado fuera del paquete). Win+Enter / Win+C lo lanzan con la ruta 8.3 `C:/PROGRA~1/ALACRI~1/ALACRI~1.EXE` |
 | WezTerm | terminal alternativa (pestañas/divisiones) | `wezterm/wezterm.lua` | `~\.config\wezterm` es un **junction** a `Win2Hyprland\wezterm` |
 | Neovim 0.12 | editor (misma config que en Linux) | `nvim/` (lazy.nvim; `lazy-lock.json` fija versiones) | `%LOCALAPPDATA%\nvim` es un **junction** a `Win2Hyprland\nvim`; plugins en `%LOCALAPPDATA%\nvim-data\lazy` |
-| Flow Launcher | lanzador (rofi) | *no está en el repo* | `%LOCALAPPDATA%\FlowLauncher\Settings\Settings.json` (Flow lo sobrescribe al salir: cerrar Flow antes de editarlo) |
+| Flow Launcher | lanzador (rofi) | *no está en el repo*; lo arranca `hotkeys.ahk` al iniciar si no está abierto (su opción de arrancar con Windows está desactivada) | `%LOCALAPPDATA%\FlowLauncher\Settings\Settings.json` (Flow lo sobrescribe al salir: cerrar Flow antes de editarlo) |
 
 `hyprland-reference.conf` es la config original de Hyprland, solo como referencia de qué atajo hacía qué.
 

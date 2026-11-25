@@ -32,6 +32,14 @@ Run 'powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File
 ; Un "sleep infinity" oculto lo mantiene vivo; si ya existe, no se crea otro.
 Run 'wsl.exe -d archlinux -u ricky --exec bash -c "pgrep -f ^w2h-keepalive >/dev/null || exec -a w2h-keepalive sleep infinity"', , "Hide"
 
+; ---------- Flow Launcher al arrancar ----------
+; Su opción "arrancar con Windows" está desactivada; lo abre este script (que lanza
+; GlazeWM al iniciar sesión). Con HideOnStartup arranca oculto. Si ya está abierto
+; no se vuelve a lanzar: hacerlo mostraría su buscador.
+FLOW_EXE := EnvGet("LOCALAPPDATA") "\FlowLauncher\Flow.Launcher.exe"
+if FileExist(FLOW_EXE) && !ProcessExist("Flow.Launcher.exe")
+    Run FLOW_EXE
+
 ; ---------- Barra al cambiar de pantallas ----------
 ; Al extender / solo portátil / solo BenQ, Zebar pierde su hueco arriba y las
 ; ventanas la tapan. WM_DISPLAYCHANGE (0x7E) llega varias veces por cambio, así
