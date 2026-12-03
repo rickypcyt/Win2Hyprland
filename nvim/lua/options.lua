@@ -1,5 +1,7 @@
 vim.opt.termguicolors = true
-vim.opt.wrap = true
+vim.opt.wrap = false
+vim.opt.sidescroll = 1 -- scroll horizontal suave (columna a columna)
+vim.opt.sidescrolloff = 8 -- deja 8 columnas de margen a los lados del cursor
 vim.opt.linebreak = true
 vim.opt.showbreak = "↪ "
 vim.opt.textwidth = 80

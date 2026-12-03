@@ -154,11 +154,17 @@ keybindings:
   # ----------------------------------------------------------
   # APLICACIONES
   # ----------------------------------------------------------
-  # $terminal = kitty  → Alacritty (abre zsh en Arch, en C:/Users/ricar; ver alacritty/alacritty.toml)
-  # Ruta 8.3 de C:/Program Files/Alacritty/alacritty.exe: shell-exec falla con espacios.
-  - commands: ['shell-exec C:/PROGRA~1/ALACRI~1/ALACRI~1.EXE']
-    # Alt+Enter también (ojo: sustituye el Alt+Enter de las apps, p. ej. pantalla completa en juegos)
-    bindings: ['lwin+enter', 'alt+enter']
+  # $terminal = kitty  → WezTerm con PowerShell 7, en C:/Users/ricar (ver wezterm/wezterm.lua)
+  # Ruta 8.3 de C:/Program Files/WezTerm/wezterm-gui.exe: shell-exec falla con espacios.
+  # (Antes era Alacritty: C:/PROGRA~1/ALACRI~1/ALACRI~1.EXE, que abre zsh en WSL Arch)
+  - commands: ['shell-exec C:/PROGRA~1/WezTerm/WEZTER~1.EXE start --cwd C:/Users/ricar']
+    bindings: ['lwin+enter']
+
+  # Alt+Enter → WezTerm (pestañas y paneles; ver wezterm/wezterm.lua)
+  # Ruta 8.3 de C:/Program Files/WezTerm/wezterm-gui.exe (shell-exec falla con espacios).
+  # Ojo: sustituye el Alt+Enter de las apps (p. ej. pantalla completa en juegos).
+  - commands: ['shell-exec C:/PROGRA~1/WezTerm/WEZTER~1.EXE']
+    bindings: ['alt+enter']
 
   # $menu = rofi -show drun  → Flow Launcher
   # (lanzar Flow.Launcher.exe con Flow ya abierto muestra su buscador)
@@ -169,49 +175,51 @@ keybindings:
   - commands: ['shell-exec explorer.exe']
     bindings: ['lwin+e', 'alt+e']
 
+  # [DESACTIVADO] Atajos de apps de mi hyprland.conf: quita el "# " de las líneas
+  # "- commands" y "bindings" para volver a activar uno.
   # $browser = brave
-  - commands: ['shell-exec C:/Users/ricar/AppData/Local/BraveSoftware/Brave-Browser/Application/brave.exe']
-    bindings: ['lwin+f']
+  # - commands: ['shell-exec C:/Users/ricar/AppData/Local/BraveSoftware/Brave-Browser/Application/brave.exe']
+  #   bindings: ['lwin+f']
 
-  # $code = kitty nvim
-  - commands: ['shell-exec C:/PROGRA~1/ALACRI~1/ALACRI~1.EXE --working-directory C:/Users/ricar -e nvim']
+  # $code = kitty nvim  → WezTerm con Neovim
+  - commands: ['shell-exec C:/PROGRA~1/WezTerm/WEZTER~1.EXE start --cwd C:/Users/ricar -- nvim']
     bindings: ['lwin+c']
 
   # kitty nmtui  → ajustes de red / Wi-Fi
-  - commands: ['shell-exec ms-settings:network-wifi']
-    bindings: ['lwin+n']
+  # - commands: ['shell-exec ms-settings:network-wifi']
+  #   bindings: ['lwin+n']
 
   # $obsi = Obsidian
-  - commands: ['shell-exec C:/Users/ricar/AppData/Local/Programs/Obsidian/Obsidian.exe']
-    bindings: ['lwin+o']
+  # - commands: ['shell-exec C:/Users/ricar/AppData/Local/Programs/Obsidian/Obsidian.exe']
+  #   bindings: ['lwin+o']
 
   # $blue = blueman-manager  → ajustes de Bluetooth
-  - commands: ['shell-exec ms-settings:bluetooth']
-    bindings: ['lwin+b']
+  # - commands: ['shell-exec ms-settings:bluetooth']
+  #   bindings: ['lwin+b']
 
   # $pvctrl = pavucontrol  → mezclador de volumen
-  - commands: ['shell-exec ms-settings:apps-volume']
-    bindings: ['lwin+v']
+  # - commands: ['shell-exec ms-settings:apps-volume']
+  #   bindings: ['lwin+v']
 
   # $spoti = spotify
-  - commands: ['shell-exec spotify']
-    bindings: ['lwin+s']
+  # - commands: ['shell-exec spotify']
+  #   bindings: ['lwin+s']
 
   # $wasac = zapzap  → WhatsApp
-  - commands: ['shell-exec whatsapp:']
-    bindings: ['lwin+z']
+  # - commands: ['shell-exec whatsapp:']
+  #   bindings: ['lwin+z']
 
   # $disco = discord
-  - commands: ['shell-exec C:/Users/ricar/AppData/Local/Discord/Update.exe --processStart Discord.exe']
-    bindings: ['lwin+shift+d']
+  # - commands: ['shell-exec C:/Users/ricar/AppData/Local/Discord/Update.exe --processStart Discord.exe']
+  #   bindings: ['lwin+shift+d']
 
   # hyprlock  → bloquear sesión (Win+L de Windows también bloquea)
-  - commands: ['shell-exec rundll32.exe user32.dll,LockWorkStation']
-    bindings: ['lwin+q']
+  # - commands: ['shell-exec rundll32.exe user32.dll,LockWorkStation']
+  #   bindings: ['lwin+q']
 
   # toggle-touchpad.sh  → ajustes del touchpad
-  - commands: ['shell-exec ms-settings:devices-touchpad']
-    bindings: ['lwin+t']
+  # - commands: ['shell-exec ms-settings:devices-touchpad']
+  #   bindings: ['lwin+t']
 
   # ----------------------------------------------------------
   # GESTIÓN DE VENTANAS
@@ -239,9 +247,9 @@ keybindings:
   - commands: ['move --direction down']
     bindings: ['lwin+shift+down']
 
-  # layout_cycle.sh  → cambiar dirección del mosaico (horizontal/vertical)
-  - commands: ['toggle-tiling-direction']
-    bindings: ['lwin+m']
+  # [DESACTIVADO] layout_cycle.sh  → cambiar dirección del mosaico (horizontal/vertical)
+  # - commands: ['toggle-tiling-direction']
+  #   bindings: ['lwin+m']
 
   # ----------------------------------------------------------
   # WORKSPACES
@@ -274,18 +282,18 @@ keybindings:
     bindings: ['alt+shift+0']
 
   # ----------------------------------------------------------
-  # MONITORES
+  # MONITORES  [DESACTIVADO: quita el "# " para volver a activarlos]
   # (Win+L lo reserva Windows para bloquear; no se puede usar)
   # ----------------------------------------------------------
   # $externalmonitor: solo HDMI
-  - commands: ['shell-exec DisplaySwitch.exe /external']
-    bindings: ['lwin+ctrl+l']
+  # - commands: ['shell-exec DisplaySwitch.exe /external']
+  #   bindings: ['lwin+ctrl+l']
   # $dualmonitor: extender a los dos
-  - commands: ['shell-exec DisplaySwitch.exe /extend']
-    bindings: ['lwin+shift+l']
+  # - commands: ['shell-exec DisplaySwitch.exe /extend']
+  #   bindings: ['lwin+shift+l']
   # monitors.sh → selector de pantallas de Windows
-  - commands: ['shell-exec DisplaySwitch.exe']
-    bindings: ['ctrl+alt+m']
+  # - commands: ['shell-exec DisplaySwitch.exe']
+  #   bindings: ['ctrl+alt+m']
 
   # ----------------------------------------------------------
   # GLAZEWM

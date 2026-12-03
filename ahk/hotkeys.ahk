@@ -151,8 +151,8 @@ WsFlush() {
 ; ---------- Capturas (CTRL ALT U = región → portapapeles) ----------
 ^!u::Send "#+s"
 
-; ---------- Luz nocturna (CTRL ALT 0) → ajustes ----------
-^!0::Run "ms-settings:nightlight"
+; ---------- Luz nocturna (CTRL ALT 0) → ajustes  [DESACTIVADO: quita el "; " para activarlo] ----------
+; ^!0::Run "ms-settings:nightlight"
 
 ; Brillo de la pantalla del portátil (no funciona en monitores externos).
 ChangeBrightness(delta) {

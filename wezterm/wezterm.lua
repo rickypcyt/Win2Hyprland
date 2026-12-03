@@ -131,8 +131,11 @@ config.hide_mouse_cursor_when_typing = true -- mouse_hide_wait
 -- ---------- Rendimiento ----------
 -- repaint_delay 10 (~100 fps) / sync_to_monitor yes
 config.max_fps = 120
-config.front_end = 'WebGpu'
-config.webgpu_power_preference = 'HighPerformance'
+-- OpenGL: la ventana sale ~1 s antes que con WebGpu (medido: ~1.1-1.7 s vs 2.2-3.2 s).
+-- Para volver a WebGpu: quita los "-- " de las dos líneas de abajo y comenta la de OpenGL.
+config.front_end = 'OpenGL'
+-- config.front_end = 'WebGpu'
+-- config.webgpu_power_preference = 'HighPerformance'
 
 -- ---------- Atajos (los mismos que en kitty) ----------
 -- En kitty "vsplit" = una al lado de otra  → SplitHorizontal en WezTerm

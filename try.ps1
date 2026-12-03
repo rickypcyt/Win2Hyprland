@@ -154,6 +154,7 @@ function Set-LocalConfig {
     # Terminal: my Alacritty opens zsh inside WSL Arch. Use Windows Terminal instead.
     $cfg = $cfg -replace "shell-exec C:/PROGRA~1/ALACRI~1/ALACRI~1\.EXE --working-directory \S+ -e nvim'", "shell-exec wt.exe nvim'"
     $cfg = $cfg -replace "shell-exec C:/PROGRA~1/ALACRI~1/ALACRI~1\.EXE'", "shell-exec wt.exe'"
+    $cfg = $cfg -replace "shell-exec C:/PROGRA~1/WezTerm/WEZTER~1\.EXE'", "shell-exec wt.exe'"
     # Paths with my username
     $cfg = $cfg.Replace('C:/Users/ricar/Win2Hyprland', $short)
     $cfg = $cfg.Replace('C:/Users/ricar', $home8)

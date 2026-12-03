@@ -100,7 +100,8 @@ Same logic as my Hyprland config:
 
 | Shortcut | Opens | On Hyprland |
 |---|---|---|
-| `Win+Enter` / `Alt+Enter` | Alacritty (zsh on Arch) | kitty |
+| `Win+Enter` | Alacritty (zsh on Arch) | kitty |
+| `Alt+Enter` | WezTerm (tabs and splits) | kitty |
 | `Win+Space` (also `Alt+Space`) | Flow Launcher | rofi -show drun |
 | `Win+C` | Neovim in Alacritty | kitty nvim |
 | `Win+E` / `Alt+E` | File Explorer | thunar |
@@ -233,7 +234,7 @@ Compared to Waybar it lacks CPU temperature and brightness: Zebar has no source 
 
 ## 💻 Terminal: Alacritty + zsh on Arch
 
-`Win+Enter` (or `Alt+Enter`) opens **Alacritty** running **zsh inside WSL2 Arch Linux**, starting in my Windows user folder.
+`Win+Enter` opens **Alacritty** running **zsh inside WSL2 Arch Linux**, starting in my Windows user folder.
 
 - **Fast**: the window appears in ~30–130 ms and the shell is ready in ~0.75 s (PowerShell 7 took ~1.2 s). AutoHotkey keeps Arch running in the background, so there's never a WSL cold start.
 - **Looks like my kitty**: JetBrainsMono NF SemiBold 16, white text on solid black, my palette, block cursor, padding 5, no title bar. `Ctrl+Shift+N` opens another window; GlazeWM tiles them (Alacritty has no tabs/splits).
@@ -274,7 +275,7 @@ Main keys (leader = `Space`): `Ctrl+F` find files · `Space ff/fg/fb/fe/fp` Tele
 
 ## 🧰 WezTerm (alternative terminal)
 
-Still configured with the same look, for when I want tabs and splits like kitty: `Ctrl+Alt+T`/`O` split beside, `Ctrl+Alt+Y` split below, `Ctrl+Shift+arrows` move between splits, `Ctrl+Shift+Alt+arrows` resize, `Ctrl+Shift+W` close, `Ctrl+Shift+T` new tab, `Ctrl+PageUp/Down` switch tabs, and `Ctrl+Shift+L` picks a shell (Arch zsh, PowerShell 7, PowerShell 5.1, cmd). It opens PowerShell 7 by default and needs the **nightly** build: the 2024 stable one garbles text on resize. It takes ~2 s to open, which is why Alacritty is the main terminal.
+`Alt+Enter` opens it. Same look as Alacritty, for when I want tabs and splits like kitty: `Ctrl+Alt+T`/`O` split beside, `Ctrl+Alt+Y` split below, `Ctrl+Shift+arrows` move between splits, `Ctrl+Shift+Alt+arrows` resize, `Ctrl+Shift+W` close, `Ctrl+Shift+T` new tab, `Ctrl+PageUp/Down` switch tabs, and `Ctrl+Shift+L` picks a shell (Arch zsh, PowerShell 7, PowerShell 5.1, cmd). It opens PowerShell 7 by default and needs the **nightly** build: the 2024 stable one garbles text on resize. It takes ~2 s to open, which is why Alacritty is the main terminal.
 
 ---
 
